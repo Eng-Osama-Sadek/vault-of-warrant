@@ -4,8 +4,7 @@ import {
   loginSchema,
   changePasswordSchema,
   createUserSchema,
-  setUserActiveSchema,
-  unlockSchema
+  setUserActiveSchema
 } from '@shared/schemas/auth.schema'
 import { z } from 'zod'
 import { authService as auth } from '../services/auth.service'

@@ -1,11 +1,19 @@
 import { Worker } from 'node:worker_threads'
 import { join } from 'node:path'
 import { app } from 'electron'
-import { createReadStream, createWriteStream, existsSync, mkdirSync, statSync, unlinkSync } from 'node:fs'
+import {
+  createReadStream,
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  unlinkSync
+} from 'node:fs'
 import { readFile, writeFile, rm, mkdir, rename } from 'node:fs/promises'
 import { pipeline } from 'node:stream/promises'
 import { Transform } from 'node:stream'
-import { shaToRelPath, thumbRelPath, absoluteUnder } from '../util/paths'
+import { shaToRelPath, absoluteUnder } from '../util/paths'
 import { hashFileStreaming } from '../util/streams'
 import { sniffMime } from '../util/magic'
 import { cryptoService } from './crypto.service'
@@ -48,7 +56,8 @@ export class StorageService {
       const chunks: Buffer[] = []
       let total = 0
       const s = createReadStream(path, { start: 0, end: n - 1 })
-      s.on('data', (c) => {
+      s.on('data', (chunk) => {
+        const c = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
         chunks.push(c)
         total += c.length
       })
@@ -104,7 +113,7 @@ export class StorageService {
   async probeTempFile(
     kind: FileKind,
     tempPath: string,
-    originalName: string
+    _originalName: string
   ): Promise<ProbeResult> {
     if (!FILE_KINDS.includes(kind)) throw new AppError('VALIDATION', 'نوع ملف غير معروف')
     const max = this.settings.get().maxFileSizeBytes
@@ -147,7 +156,7 @@ export class StorageService {
     mkdirSync(dir, { recursive: true })
 
     // Read plaintext, encrypt, write to temp sibling, then rename.
-    const plain = await readFile(sourcePath)
+    const plain: Buffer = await readFile(sourcePath)
     const enc = cryptoService.encryptFileBuffer(plain, sha256)
     const tmp = `${abs}.tmp.${process.pid}`
     await writeFile(tmp, enc)
@@ -161,7 +170,7 @@ export class StorageService {
   readDecrypted(sha256: string): Buffer {
     const abs = this.absPathForSha(sha256)
     if (!existsSync(abs)) throw new AppError('NOT_FOUND', 'الملف غير موجود على القرص')
-    const enc = require('node:fs').readFileSync(abs) as Buffer
+    const enc = readFileSync(abs)
     return cryptoService.decryptFileBuffer(enc, sha256)
   }
 

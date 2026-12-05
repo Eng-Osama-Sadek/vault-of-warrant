@@ -3,7 +3,7 @@ import { FilesRepo } from '../repositories/files.repo'
 import { AuditService } from './audit.service'
 import * as XLSX from 'xlsx'
 import { writeFile } from 'node:fs/promises'
-import type { CaseListFilter, ExportParams } from '@shared/types'
+import type { ExportParams } from '@shared/types'
 
 export class ExportService {
   private cases = new CasesRepo()

@@ -1,5 +1,6 @@
 import { BaseRepo } from './base.repo'
-import type { FileKind, FileRecord } from '@shared/types'
+import type { FileRecord } from '@shared/types'
+import type { FileKind } from '@shared/constants'
 
 interface FileRow {
   id: string

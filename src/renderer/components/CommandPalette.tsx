@@ -11,13 +11,13 @@ import { setLanguage } from '../i18n'
 export function CommandPalette() {
   const { t, i18n } = useTranslation()
   const nav = useNavigate()
-  const { open, setOpen, theme, setTheme } = useUiStore()
+  const { commandOpen, setCommandOpen, theme, setTheme } = useUiStore()
   const { token, setLocked } = useAuthStore()
   const [q, setQ] = useState('')
 
   useEffect(() => {
-    if (!open) setQ('')
-  }, [open])
+    if (!commandOpen) setQ('')
+  }, [commandOpen])
 
   const commands = useMemo(
     () => [
@@ -57,7 +57,7 @@ export function CommandPalette() {
   const filtered = commands.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()))
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={commandOpen} onOpenChange={setCommandOpen}>
       <DialogContent className="max-w-xl p-0 overflow-hidden" hideClose>
         <div className="p-3 border-b border-[hsl(var(--border))]/60">
           <Input
@@ -76,7 +76,7 @@ export function CommandPalette() {
               key={c.id}
               onClick={() => {
                 void c.run()
-                setOpen(false)
+                setCommandOpen(false)
               }}
               className="w-full text-start rounded-lg px-3 py-2 text-sm hover:bg-[hsl(var(--panel-2))]"
             >

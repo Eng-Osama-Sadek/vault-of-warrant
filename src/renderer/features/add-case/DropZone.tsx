@@ -49,8 +49,7 @@ export function DropZone({
         setDrag(false)
         const paths: string[] = []
         for (const f of Array.from(e.dataTransfer.files)) {
-          // @ts-expect-error - Electron exposes .path on File
-          if (f.path) paths.push(f.path as string)
+          if (f.path) paths.push(f.path)
         }
         if (paths.length > 0) onFiles(paths)
       }}
@@ -74,8 +73,7 @@ export function DropZone({
         onChange={(e) => {
           const paths: string[] = []
           for (const f of Array.from(e.target.files ?? [])) {
-            // @ts-expect-error Electron .path
-            if (f.path) paths.push(f.path as string)
+            if (f.path) paths.push(f.path)
           }
           if (paths.length > 0) onFiles(paths)
           e.target.value = ''

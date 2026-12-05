@@ -175,6 +175,10 @@ export class AuthService {
   authenticate(token: string): { userId: string; role: 'admin' | 'employee' | 'viewer' } {
     const s = this.sessions.get(token)
     if (!s) throw new AppError('UNAUTHENTICATED', 'جلسة غير صالحة')
+    if (Date.now() - s.createdAt > SESSION_TTL_MS) {
+      this.sessions.delete(token)
+      throw new AppError('UNAUTHENTICATED', 'انتهت صلاحية الجلسة')
+    }
     if (s.locked) throw new AppError('UNAUTHENTICATED', 'الجلسة مقفلة')
     const idleMinutes = Number(this.settings.get('auth.idle.lock.minutes') ?? '15')
     if (Date.now() - s.lastSeen > idleMinutes * 60_000) {

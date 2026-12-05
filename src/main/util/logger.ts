@@ -21,9 +21,9 @@ function ensureStream(): WriteStream | null {
 function write(level: Level, msg: string, meta?: unknown): void {
   const ts = new Date().toISOString()
   const line = `[${ts}] [${level}] ${msg}${meta ? ' ' + safeJson(meta) : ''}\n`
-  if (level === 'error') console.error(line.trimEnd())
-  else if (level === 'warn') console.warn(line.trimEnd())
-  else console.log(line.trimEnd())
+  if (level === 'error') console.error(line.trimEnd()) // eslint-disable-line no-console
+  else if (level === 'warn') console.warn(line.trimEnd()) // eslint-disable-line no-console
+  else console.log(line.trimEnd()) // eslint-disable-line no-console
   const s = ensureStream()
   if (s) s.write(line)
 }

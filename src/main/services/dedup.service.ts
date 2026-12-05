@@ -5,7 +5,8 @@ import { SettingsService } from './settings.service'
 import { AuditService } from './audit.service'
 import { uuidv7 } from '../util/ids'
 import { AppError } from '../util/errors'
-import type { DedupHit, DedupReport, FileKind } from '@shared/types'
+import type { DedupHit, DedupReport } from '@shared/types'
+import type { FileKind } from '@shared/constants'
 
 function hammingHex(a: string, b: string): number {
   try {
@@ -18,7 +19,7 @@ function hammingHex(a: string, b: string): number {
       count += Number(x & 1n)
       x >>= 1n
     }
-    return count
+    return count + Math.abs(a.length - b.length) * 4
   } catch {
     return 64
   }

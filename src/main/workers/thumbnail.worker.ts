@@ -47,6 +47,7 @@ function computeDhashFromJpegBytes(bytes: Uint8Array): string {
 }
 
 async function handle(msg: WorkerIn): Promise<WorkerOut> {
+  const id = msg.id
   try {
     if (msg.type === 'hash-raw') {
       // Already hashed upstream; just echo back to keep channel symmetrical.
@@ -111,7 +112,7 @@ async function handle(msg: WorkerIn): Promise<WorkerOut> {
         rmSync(dir, { recursive: true, force: true })
       }
     }
-    return { id: msg.id, ok: false, error: 'Unknown task' }
+    return { id, ok: false, error: 'Unknown task' }
   } catch (e) {
     return { id: msg.id, ok: false, error: e instanceof Error ? e.message : String(e) }
   }

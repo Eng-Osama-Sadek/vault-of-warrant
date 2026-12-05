@@ -1,5 +1,6 @@
 import { BaseRepo } from './base.repo'
-import type { CaseListFilter, CaseRecord, UploadStatus } from '@shared/types'
+import type { CaseListFilter, CaseRecord } from '@shared/types'
+import type { UploadStatus } from '@shared/constants'
 import { normalizeArabic } from '@shared/arabic'
 
 interface CaseRow {
@@ -321,4 +322,4 @@ export class CasesRepo extends BaseRepo {
     }>
     return rows
   }
-}
+  }

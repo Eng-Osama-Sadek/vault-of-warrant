@@ -15,7 +15,7 @@ function hammingHex(a: string, b: string): number {
     count += Number(x & 1n)
     x >>= 1n
   }
-  return count
+  return count + Math.abs(a.length - b.length) * 4
 }
 
 describe('hamming distance', () => {
