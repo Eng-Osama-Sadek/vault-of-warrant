@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>خزنة الضبطية — Vault-of-Warrant</title>
+    <meta
+      name="description"
+      content="تطبيق سطح مكتب يعمل بدون إنترنت لإدارة حالات سرقة التيار الكهربائي، مع منع التكرار والتشفير الكامل والبحث العربي الفوري."
+    />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header class="nav">
+      <div class="brand">
+        <img src="./assets/logo.svg" alt="" class="logo" />
+        <div>
+          <div class="brand-name">خزنة الضبطية</div>
+          <div class="brand-sub">Vault-of-Warrant</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">الميزات</a>
+        <a href="#security">الأمان</a>
+        <a href="#download" class="cta-small">تحميل</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">Windows 10 / 11 · Offline · آمن</div>
+      <h1>
+        <span class="grad">خزنة الضبطية</span><br />
+        أرشيف ذكي لحالات سرقة التيار
+      </h1>
+      <p class="lede">
+        تطبيق سطح مكتب يعمل بدون إنترنت، يمنع رفع نفس الفيديو مرتين، ويكشف المتكررين،
+        ويعرض سجلًا كاملًا لكل حالة — مع تشفير AES-256 لكل ملف.
+      </p>
+      <div class="actions">
+        <a
+          id="download-latest"
+          class="btn primary"
+          href="https://github.com/OWNER/REPO/releases/latest"
+          target="_blank"
+          rel="noopener"
+          >تحميل آخر إصدار</a
+        >
+        <a class="btn ghost" href="#features">تعرف على الميزات</a>
+      </div>
+      <div class="release-note">
+        آخر إصدار: <span id="latest-version">—</span> · <span id="latest-date">—</span>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div class="window">
+        <div class="titlebar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="title">خزنة الضبطية</span>
+        </div>
+        <div class="preview-inner">
+          <div class="sidebar">
+            <div class="side-item active">لوحة التحكم</div>
+            <div class="side-item">إضافة حالة</div>
+            <div class="side-item">الحالات</div>
+            <div class="side-item">البحث</div>
+            <div class="side-item">النسخ الاحتياطي</div>
+          </div>
+          <div class="content">
+            <div class="card-title">لوحة التحكم</div>
+            <div class="grid-stats">
+              <div class="stat"><div>إجمالي</div><strong>1,248</strong></div>
+              <div class="stat warn"><div>لم تُرفع</div><strong>37</strong></div>
+              <div class="stat ok"><div>تم رفعها</div><strong>1,211</strong></div>
+              <div class="stat bad"><div>متكررون</div><strong>94</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>لماذا خزنة الضبطية؟</h2>
+      <div class="cards">
+        <div class="feature">
+          <div class="icon">🔍</div>
+          <h3>منع التكرار على 4 طبقات</h3>
+          <p>SHA-256 لكل ملف، ثم بصمة dHash، ثم كشف الحالة المنطقية المكررة، ثم تنبيه المتكررين.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🔒</div>
+          <h3>تشفير كامل</h3>
+          <p>SQLCipher لقاعدة البيانات + AES-256-GCM لكل ملف على شكل chunks، والمفتاح محمي بـ DPAPI.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🌐</div>
+          <h3>بحث عربي فوري</h3>
+          <p>FTS5 مع تطبيع (أ/إ/آ → ا، ى → ي، ة → ه، تشكيل، أرقام هندية ↔ إنجليزية).</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🎥</div>
+          <h3>مشاهدة بدون فك تشفير كامل</h3>
+          <p>بروتوكول <code>vault://</code> يدعم Range Requests لتقديم/تأخير الفيديو دون انتظار.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🧾</div>
+          <h3>سجل غير قابل للتعديل</h3>
+          <p>Audit Log مع Triggers تمنع التحديث والحذف — كل إجراء موثّق بالمستخدم والتاريخ.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">📦</div>
+          <h3>نسخ احتياطي موثوق</h3>
+          <p>ملف <code>.vaultbak</code> مع HMAC + SHA-256 لكل ملف، واسترجاع آمن مع فحص سلامة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="security">
+      <h2>الأمان ليس خيارًا</h2>
+      <ul>
+        <li>✅ يعمل بالكامل <strong>بدون إنترنت</strong> (Zero Network).</li>
+        <li>✅ Electron Hardening: contextIsolation + sandbox + CSP صارمة + منع webview.</li>
+        <li>✅ المصادقة المحلية بـ Argon2id + قفل بعد محاولات فاشلة + قفل خمول.</li>
+        <li>✅ أدوار: مدير / موظف / مشاهد.</li>
+        <li>✅ تحقق من الملفات بـ Magic Bytes + قائمة MIME مسموحة + حماية Path Traversal.</li>
+        <li>✅ الحذف Soft Delete، والحذف النهائي محصور بالمدير مع تأكيد.</li>
+      </ul>
+    </section>
+
+    <section id="download" class="download">
+      <h2>جاهز للتنصيب</h2>
+      <p>مثبّت Windows (NSIS) — لا يحتاج صلاحيات مدير.</p>
+      <a
+        id="download-cta"
+        class="btn primary big"
+        href="https://github.com/OWNER/REPO/releases/latest"
+        target="_blank"
+        rel="noopener"
+        >تحميل مثبّت Windows</a
+      >
+      <div class="reqs">Windows 10 (1903+) أو 11 · 200MB مساحة · x64</div>
+    </section>
+
+    <footer>
+      <div>© 2025 Vault-of-Warrant · رخصة MIT</div>
+      <div>
+        <a href="https://github.com/OWNER/REPO" target="_blank" rel="noopener">GitHub</a>
+        ·
+        <a href="https://github.com/OWNER/REPO/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </footer>
+
+    <script>
+      // Fetch latest release info from GitHub (public API). If rate-limited,
+      // gracefully fall back to a static link to /releases/latest.
+      const OWNER = 'OWNER'
+      const REPO = 'REPO'
+      const REPO_URL = `https://github.com/${OWNER}/${REPO}`
+      const LATEST_URL = `${REPO_URL}/releases/latest`
+
+      document.querySelectorAll('#download-latest, #download-cta').forEach((el) => {
+        el.href = LATEST_URL
+      })
+
+      fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r)))
+        .then((data) => {
+          const v = document.getElementById('latest-version')
+          const d = document.getElementById('latest-date')
+          if (v) v.textContent = data.tag_name ?? '—'
+          if (d && data.published_at) {
+            const dt = new Date(data.published_at)
+            d.textContent = dt.toLocaleDateString('ar-EG')
+          }
+          const asset = (data.assets || []).find((a) => a.name.endsWith('.exe'))
+          if (asset) {
+            document.querySelectorAll('#download-latest, #download-cta').forEach((el) => {
+              el.href = asset.browser_download_url
+            })
+          }
+        })
+        .catch(() => {
+          /* ignore — static link is fine */
+        })
+    </script>
+  </body>
+</html>
