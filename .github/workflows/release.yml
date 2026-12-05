@@ -24,6 +24,81 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
+            - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # أضف هذه الخطوة الجديدة هنا ↓
+      - name: Install Visual Studio Build Tools
+        shell: powershell
+        run: |
+          choco install -y visualstudio2022buildtools --execution-timeout=21600 --package-parameters "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive --norestart"
+
+      - name: Configure node-gyp for VS 2022
+        shell: powershell
+        run: |
+          "GYP_MSVS_VERSION=2022" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "npm_config_msvs_version=2022" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      # ↑ نهاية الإضافات
+
+      - name: Install dependencies
+            - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # أضف هذه الخطوة الجديدة هنا ↓
+      - name: Install Visual Studio Build Tools
+        shell: powershell
+        run: |
+          choco install -y visualstudio2022buildtools --execution-timeout=21600 --package-parameters "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive --norestart"
+
+      - name: Configure node-gyp for VS 2022
+        shell: powershell
+        run: |
+          "GYP_MSVS_VERSION=2022" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "npm_config_msvs_version=2022" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      # ↑ نهاية الإضافات
+
+      - name: Install dependencies
+            - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # أضف هذه الخطوة الجديدة هنا ↓
+      - name: Install Visual Studio Build Tools
+        shell: powershell
+        run: |
+          choco install -y visualstudio2022buildtools --execution-timeout=21600 --package-parameters "--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --passive --norestart"
+
+      - name: Configure node-gyp for VS 2022
+        shell: powershell
+        run: |
+          "GYP_MSVS_VERSION=2022" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "npm_config_msvs_version=2022" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      # ↑ نهاية الإضافات
+
+      - name: Install dependencies
         run: npm ci
 
       - name: Typecheck
